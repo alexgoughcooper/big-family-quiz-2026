@@ -1,0 +1,17 @@
+// The test quiz: its own Worker, sample questions and made-up players. It never touches the real one.
+// Deploy: npm run deploy:test
+{
+  "name": "big-family-quiz-2026-test",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/tv", "/play", "/home", "/test"] },
+  "alias": { "quiz-questions": "./questions.sample.json" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "ratelimits": [{ "name": "NEW_ROOMS", "namespace_id": "202613", "simple": { "limit": 10, "period": 60 } }],
+  "vars": { "TEST": "1" },
+  "observability": { "enabled": true }
+}

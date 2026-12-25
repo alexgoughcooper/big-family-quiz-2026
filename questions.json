@@ -1,0 +1,107 @@
+{
+ "title": "The Big Family Quiz of 2026",
+ "rounds": [
+  {"type":"choice","title":"What a Year","kicker":"The big stories of 2026","time":25,
+   "how":["Four answers. One is right.","1 point if you get it, plus 1 for the fastest right answer.","One tap only, so no changing your mind."],
+   "questions":[
+    {"q":"Tina and Milo were the mascots of this year's Winter Olympics in Italy. What animal are they?","opts":["Stoats","Marmots","Huskies","Polar bears"],"fact":"Tina is named after Cortina and Milo after Milano. Schoolchildren came up with them."},
+    {"q":"Four astronauts flew around the Moon in April. What kept breaking on the way?","opts":["The toilet","The microwave","The coffee machine","The windscreen wipers"],"fact":"Artemis II went further from Earth than anyone ever has. The toilet played up for most of the trip."},
+    {"q":"Which country won the men's football World Cup?","opts":["Spain","Argentina","France","England"],"fact":"Spain beat Argentina 1-0 in extra time. Ferran Torres got the goal."},
+    {"q":"Where did Taylor Swift and Travis Kelce get married?","opts":["Madison Square Garden","A castle in Scotland","The Kansas City Chiefs' stadium","A beach in Rhode Island"],"fact":"They married in New York on 3 July. Rhode Island was the big rumour beforehand."},
+    {"q":"Who was announced as the next James Bond?","opts":["Robert Pattinson","Tom Holland","Idris Elba","Harry Styles"],"fact":"The news came out in November. He takes over from Daniel Craig."},
+    {"q":"Apple finally made a phone that folds. What is it called?","opts":["iPhone Duo","iPhone Flip","iPhone Fold","iPhone Origami"],"fact":"It was unveiled in September. Nearly everyone had guessed iPhone Fold."},
+    {"q":"What did Oxford pick as its Word of the Year?","opts":["Slopaganda","Snoozefluencer","Brunchflation","Doomcluttering"],"fact":"It means low-quality propaganda made with AI. We made up the other three."},
+    {"q":"Which famous bear had a 100th birthday this year?","opts":["Winnie-the-Pooh","Paddington","Baloo","Yogi"],"fact":"The first Winnie-the-Pooh book came out in October 1926."}
+   ]},
+  {"type":"emoji","title":"Emoji Pictures","kicker":"Name the 2026 film","time":35,
+   "how":["Each set of emojis is a film that came out in 2026.","Type its name on your phone. Small spelling mistakes are fine.","1 point if you get it, plus 1 for the fastest."],
+   "questions":[
+    {"emoji":"🤠🚀🧸5️⃣","a":"Toy Story 5","alias":["toy story"],"fact":"It made more than a billion dollars."},
+    {"emoji":"🍄👨🏻‍🔧🪐⭐","a":"The Super Mario Galaxy Movie","alias":["super mario galaxy","mario galaxy","super mario","mario","mario movie","super mario movie","super mario bros"],"fact":"Mario and Luigi's last film came out in 2023."},
+    {"emoji":"😈👗👠2️⃣","a":"The Devil Wears Prada 2","alias":["devil wears prada"],"fact":"It came out 20 years after the first one."},
+    {"emoji":"🕷️🧑🏻🆕☀️","a":"Spider-Man: Brand New Day","alias":["spiderman","spider man","brand new day"],"fact":"It was the biggest film of the year, at about $2.5 billion."},
+    {"emoji":"🌬️🏔️💔","a":"Wuthering Heights","alias":["wuthering height"],"fact":"Charli XCX made the soundtrack."},
+    {"emoji":"🤤🎲🌅🏹","a":"The Hunger Games: Sunrise on the Reaping","alias":["hunger games","sunrise on the reaping"],"fact":"It follows a young Haymitch, 24 years before Katniss."},
+    {"emoji":"⛵👁️🐴🏠","a":"The Odyssey","alias":["odyssey","odysseus"],"fact":"Christopher Nolan directed it, with Tom Holland as Telemachus."}
+   ]},
+  {"type":"choice","title":"Music and Telly","kicker":"What we watched and sang along to","time":25,
+   "how":["Four answers. One is right.","1 point if you get it, plus 1 for the fastest right answer.","One tap only, so no changing your mind."],
+   "questions":[
+    {"q":"Which country won Eurovision for the first time?","opts":["Bulgaria","Romania","Greece","Finland"],"fact":"Dara won it with Bangaranga. The UK came last with one point."},
+    {"q":"Who took over from Prue Leith as a judge on Bake Off?","opts":["Nigella Lawson","Mary Berry","Nadiya Hussain","Jamie Oliver"],"fact":"Prue stepped down in January, after nine years."},
+    {"q":"Who was crowned King of the Jungle on I'm a Celebrity?","opts":["Wayne Rooney","Leigh Francis","Ricky Wilson","Ade Adepitan"],"fact":"Chloe Burrows came second and Leigh Francis came third."},
+    {"q":"Tabby Stoecker won Strictly last weekend. In which sport did she win Olympic gold in February?","opts":["Skeleton","Curling","Snowboarding","Figure skating"],"fact":"That's the one where you go down the ice head first on a tea tray."},
+    {"q":"Which song became the UK's longest-running number one ever?","opts":["Rein Me In","Man I Need","Golden","Ordinary"],"fact":"Sam Fender and Olivia Dean broke a record Frankie Laine had held since 1953."},
+    {"q":"The Brit Awards left London for the first time. Where did they go?","opts":["Manchester","Liverpool","Glasgow","Birmingham"],"fact":"Olivia Dean won four of them on the night."},
+    {"q":"Who won The Celebrity Traitors, along with the actor Sebastian Croft?","opts":["Romesh Ranganathan","James Blunt","Joe Lycett","Maya Jama"],"fact":"They were both Faithful, and won £83,000 for charity."},
+    {"q":"Which books have been turned into a new TV series that started on Christmas Day?","opts":["Harry Potter","Percy Jackson","The Chronicles of Narnia","The Famous Five"],"fact":"Dominic McLaughlin plays Harry."}
+   ]},
+  {"type":"guess","title":"Closest Wins","kicker":"Nobody will know these","time":40,
+   "how":["Every answer is a number. Nobody will know it, so have a guess.","The closest guess gets 2 points and the second closest gets 1.","Get it exactly right for 1 more."],
+   "questions":[
+    {"q":"How many nights in a row did Harry Styles play at Wembley Stadium this summer?","note":"In one run of shows","a":12,"unit":"nights","fact":"It set a world record. The old best was Coldplay's 10."},
+    {"q":"Thieves stole a lorry full of KitKats in March. How many bars were on board?","a":413793,"unit":"KitKats","fact":"That's 12 tonnes of chocolate, last seen somewhere between Italy and Poland."},
+    {"q":"A Pikachu card became the most expensive trading card ever sold at auction. How many millions of US dollars did it go for?","note":"Type 5 for $5 million","a":16.5,"unit":"million dollars","fact":"The YouTuber Logan Paul sold it in February."},
+    {"q":"What does the cheapest folding iPhone cost, in US dollars?","a":1999,"unit":"dollars","fact":"It's the most expensive iPhone Apple has launched."},
+    {"q":"How many miles from Earth did the Artemis II crew get at their furthest point?","a":252756,"unit":"miles","fact":"They beat a record Apollo 13 had held since 1970."}
+   ]},
+  {"type":"choice","title":"Sport and Headlines","kicker":"Back pages and front pages","time":25,
+   "how":["Four answers. One is right.","1 point if you get it, plus 1 for the fastest right answer.","One tap only, so no changing your mind."],
+   "questions":[
+    {"q":"Who won BBC Sports Personality of the Year?","opts":["Harry Kane","Luke Littler","Matt Weston","Amy Hunt"],"fact":"Sprinter Amy Hunt came second and skeleton racer Matt Weston came third."},
+    {"q":"Which team won the Premier League for the first time in 22 years?","opts":["Arsenal","Aston Villa","Newcastle United","Tottenham Hotspur"],"fact":"Their last title was in 2004, when they went the whole season unbeaten."},
+    {"q":"I Am Maximus lost his Grand National crown, then won it back. Which horse last did that?","opts":["Red Rum","Tiger Roll","Aldaniti","Shergar"],"fact":"Red Rum won in 1973 and 1974, then again in 1977."},
+    {"q":"Who won golf's Masters for the second year in a row?","opts":["Rory McIlroy","Scottie Scheffler","Tommy Fleetwood","Justin Rose"],"fact":"He beat Scottie Scheffler by one shot."},
+    {"q":"Who became Prime Minister in July?","opts":["Andy Burnham","Wes Streeting","Angela Rayner","Ed Miliband"],"fact":"He had been Mayor of Greater Manchester."},
+    {"q":"Punch, a lonely baby monkey in Japan, became famous for hugging an IKEA toy. What animal was it?","opts":["An orangutan","A shark","A panda","An elephant"],"fact":"The toy sold out in several countries."},
+    {"q":"Where in Europe did people go in August to see a total eclipse of the Sun?","opts":["Spain","Greece","Italy","Croatia"],"fact":"It was the first one seen from mainland Europe since 1999."},
+    {"q":"Grand Theft Auto VI finally came out in November. How long had fans waited since the last one?","opts":["13 years","7 years","10 years","16 years"],"fact":"Grand Theft Auto V came out in 2013."}
+   ]},
+  {"type":"tf","title":"Higher or Lower?","kicker":"The numbers of 2026","time":20,"labels":["Higher","Lower"],
+   "how":["You get a number. Is the real one higher or lower?","1 point if you get it, plus 1 for the fastest right answer.","One tap only, so no changing your mind."],
+   "questions":[
+    {"q":"The price of a first class stamp. Higher or lower than £1.50?","a":true,"fact":"It went up to £1.80 this spring."},
+    {"q":"The hottest temperature in the UK this year. Higher or lower than 40°C?","a":false,"fact":"It got to 38.2°C in Gloucestershire in August. It was still the UK's hottest summer on record."},
+    {"q":"How many days the Artemis II crew were away on their trip round the Moon. Higher or lower than 14?","a":false,"fact":"They were back in just over nine days."},
+    {"q":"How many guests were at Taylor Swift and Travis Kelce's wedding. Higher or lower than 500?","a":true,"fact":"About 1,000 were reported. Adam Sandler ran the ceremony."},
+    {"q":"How many medals Britain won at the Winter Olympics. Higher or lower than 10?","a":false,"fact":"It was five, and three of them were gold."},
+    {"q":"How many goals Kylian Mbappé scored at the World Cup. Higher or lower than 7?","a":true,"fact":"He scored 10 and won the Golden Boot."},
+    {"q":"How many people finished the London Marathon. Higher or lower than 50,000?","a":true,"fact":"It was 59,830, the most ever for a marathon."},
+    {"q":"The age of the new James Bond. Higher or lower than 45?","a":false,"fact":"Robert Pattinson is 40."}
+   ]},
+  {"type":"emoji","title":"Who Am I?","kicker":"Famous faces of 2026","time":40,
+   "how":["Three clues, one famous name.","Type who it is. Small spelling mistakes are fine, and a surname will do.","1 point if you get it, plus 1 for the fastest."],
+   "questions":[
+    {"q":"I turned 100 in May. A wasp was named after me. I once sat with a family of gorillas on TV.","a":"Sir David Attenborough","alias":["david attenborough","attenborough"],"fact":"The BBC threw him a party at the Royal Albert Hall."},
+    {"q":"I won £1 million in January, when I was 18. I don't stand very close to the board. My nickname is The Nuke.","a":"Luke Littler","alias":["littler","luke"],"fact":"It was his second World Darts Championship in a row."},
+    {"q":"My West End show won seven Olivier Awards in April. I moved to London from Peru. I keep a snack under my hat.","a":"Paddington","alias":["paddington bear"],"fact":"The snack is a marmalade sandwich."},
+    {"q":"I got my own chat show in March. I'm fond of a big jumper. You can't always see my eyes for my fringe.","a":"Claudia Winkleman","alias":["winkleman","claudia"],"fact":"She had left Strictly at the end of last year."},
+    {"q":"There are two of us. We started our first podcast in January. We used to be PJ and Duncan.","a":"Ant and Dec","alias":["ant dec","anthony mcpartlin and declan donnelly","dec and ant"],"fact":"It's called Hanging Out with Ant & Dec."},
+    {"q":"I had four films out this year. One had Spider-Man in it and one was on a very sandy planet. I only need one name.","a":"Zendaya","alias":["zendaya coleman"],"fact":"They were The Drama, The Odyssey, Spider-Man: Brand New Day and Dune: Part Three."},
+    {"q":"I went back to work at a fashion magazine this year. I've won three Oscars. I once danced round a Greek island in dungarees.","a":"Meryl Streep","alias":["streep","meryl","miranda priestly"],"fact":"That's The Devil Wears Prada 2 and Mamma Mia!"},
+    {"q":"I moved out of a famous house in July. I support Arsenal. My dad was a toolmaker.","a":"Sir Keir Starmer","alias":["keir starmer","starmer"],"fact":"He was Prime Minister for just over two years."}
+   ]},
+  {"type":"tf","title":"True or Tinsel?","kicker":"The last round","time":20,
+   "how":["Did it happen in 2026, or did we make it up?","True means it happened. Tinsel means it's nonsense.","1 point if you get it, plus 1 for the fastest right answer."],
+   "questions":[
+    {"q":"A goldfish called Blub set a world record for driving a car.","a":true,"fact":"Blub drove 12.28 metres in a minute, in a car steered by where the fish swims."},
+    {"q":"Pantone's colour of the year for 2026 was a brown called Gravy Boat.","a":false,"fact":"It was a white called Cloud Dancer."},
+    {"q":"A cow called Veronika amazed scientists by scratching her own back with a broom.","a":true,"fact":"She lives in Austria, and she uses different ends of the broom for different itches."},
+    {"q":"The cuddly toy that flew around the Moon was designed by a top Pixar artist.","a":false,"fact":"A primary school boy called Lucas designed it. It's called Rise."},
+    {"q":"Someone ran an official marathon in under two hours for the first time ever.","a":true,"fact":"Sabastian Sawe ran London in 1 hour, 59 minutes and 30 seconds."},
+    {"q":"Bad Bunny sang most of his Super Bowl half-time show in Italian.","a":false,"fact":"It was almost all in Spanish."},
+    {"q":"Dictionary.com's word of the year for 2026 was \"6-7\".","a":false,"fact":"That was 2025. The 2026 word was \"maxxing\"."},
+    {"q":"Wham!'s Last Christmas is this year's UK Christmas number one.","a":true,"fact":"It's the third time, which no other recording has ever done."}
+   ]}
+ ],
+ "jokes": [
+  ["Who hides in the bakery at Christmas?","A mince spy."],
+  ["What do you get if you cross a snowman with a vampire?","Frostbite."],
+  ["What do Santa's little helpers learn at school?","The elf-abet."],
+  ["Why does Santa have three gardens?","So he can hoe, hoe, hoe."],
+  ["What do you call a snowman with a six-pack?","An abdominal snowman."],
+  ["What do you get if you eat Christmas decorations?","Tinsillitis."],
+  ["What do reindeer hang on their Christmas trees?","Horn-aments."],
+  ["Why did nobody bid for Rudolph and Blitzen on eBay?","They were two deer."]
+ ]
+}

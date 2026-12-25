@@ -1,0 +1,17 @@
+{
+  "name": "big-family-quiz-2026",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "TEST=1 node server.js",
+    "golive": "node passcode.js && npx wrangler@4 deploy && npm run passcode && node passcode.js",
+    "passcode": "npx wrangler@4 secret put HOST_PASSCODE < host-passcode.txt",
+    "deploy": "npx wrangler@4 deploy",
+    "deploy:test": "npx wrangler@4 deploy -c wrangler.test.jsonc",
+    "dev:cloud": "npx wrangler@4 dev",
+    "dev:test": "npx wrangler@4 dev -c wrangler.test.jsonc",
+    "takedown": "npx wrangler@4 delete"
+  }
+}

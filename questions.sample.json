@@ -1,0 +1,338 @@
+{
+ "title": "The Big Family Quiz of 2026",
+ "rounds": [
+  {
+   "type": "choice",
+   "title": "What a Year",
+   "kicker": "Sample questions",
+   "time": 25,
+   "how": [
+    "Four answers. One is right.",
+    "1 point if you get it, plus 1 for the fastest right answer.",
+    "One tap only, so no changing your mind."
+   ],
+   "questions": [
+    {
+     "q": "Which planet in our solar system has the most known moons, after dozens more were confirmed?",
+     "opts": [
+      "Saturn",
+      "Jupiter",
+      "Uranus",
+      "Neptune"
+     ],
+     "fact": "Saturn has more than 200 that we know about. Jupiter is a distant second."
+    },
+    {
+     "q": "Which of these is a real Christmas tradition in Japan?",
+     "opts": [
+      "Eating fried chicken from KFC",
+      "Hiding a pickle under the stairs",
+      "Swimming across a frozen lake",
+      "Giving everyone one left sock"
+     ],
+     "fact": "Lots of families order their Christmas bucket weeks ahead."
+    },
+    {
+     "q": "How many dots are there in total on a pair of dice?",
+     "opts": [
+      "42",
+      "36",
+      "40",
+      "48"
+     ],
+     "fact": "Opposite sides of a dice always add up to seven."
+    }
+   ]
+  },
+  {
+   "type": "emoji",
+   "title": "Emoji Pictures",
+   "kicker": "Name the film",
+   "time": 35,
+   "how": [
+    "Each set of emojis is a film.",
+    "Type its name on your phone. Small spelling mistakes are fine.",
+    "1 point if you get it, plus 1 for the fastest."
+   ],
+   "questions": [
+    {
+     "emoji": "🚢🧊💔",
+     "a": "Titanic",
+     "alias": [],
+     "fact": "There was room on that door."
+    },
+    {
+     "emoji": "🦁🧙‍♀️🚪🌲❄️👑🫖",
+     "a": "The Lion, the Witch and the Wardrobe",
+     "alias": [
+      "Narnia",
+      "The Chronicles of Narnia",
+      "Chronicles of Narnia"
+     ],
+     "fact": "Narnia counts too."
+    },
+    {
+     "emoji": "👨‍🍳🐀🍝",
+     "a": "Ratatouille",
+     "alias": [],
+     "fact": "Small spelling mistakes should still be marked right."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "Music and Telly",
+   "kicker": "Sample questions",
+   "time": 25,
+   "how": [
+    "Four answers. One is right.",
+    "1 point if you get it, plus 1 for the fastest right answer.",
+    "One tap only, so no changing your mind."
+   ],
+   "questions": [
+    {
+     "q": "How many strings does a normal violin have?",
+     "opts": [
+      "Four",
+      "Five",
+      "Six",
+      "Eight"
+     ],
+     "fact": "They're tuned to G, D, A and E."
+    },
+    {
+     "q": "Which street do Big Bird and Elmo live on?",
+     "opts": [
+      "Sesame Street",
+      "Coronation Street",
+      "Baker Street",
+      "Ramsay Street"
+     ],
+     "fact": "It first aired in 1969."
+    },
+    {
+     "q": "How many keys are there on a full-size piano?",
+     "opts": [
+      "88",
+      "76",
+      "92",
+      "100"
+     ],
+     "fact": "52 are white and 36 are black."
+    }
+   ]
+  },
+  {
+   "type": "guess",
+   "title": "Closest Wins",
+   "kicker": "Nobody will know these",
+   "time": 40,
+   "how": [
+    "Every answer is a number. Nobody will know it, so have a guess.",
+    "The closest guess gets 2 points and the second closest gets 1.",
+    "Get it exactly right for 1 more."
+   ],
+   "questions": [
+    {
+     "q": "If you walked every branch of the Great Wall of China ever built, by every dynasty, how many kilometres would you walk?",
+     "note": "In kilometres, please",
+     "a": 21196,
+     "unit": "kilometres",
+     "fact": "That's about halfway round the world."
+    },
+    {
+     "q": "How many steps are there from the bottom of the Eiffel Tower to the very top?",
+     "note": "",
+     "a": 1665,
+     "unit": "steps",
+     "fact": "Visitors can only climb the first 674. The lift does the rest."
+    },
+    {
+     "q": "How many islands does Sweden have?",
+     "note": "",
+     "a": 267570,
+     "unit": "islands",
+     "fact": "That's more than any other country."
+    }
+   ]
+  },
+  {
+   "type": "choice",
+   "title": "Sport and Headlines",
+   "kicker": "Sample questions",
+   "time": 25,
+   "how": [
+    "Four answers. One is right.",
+    "1 point if you get it, plus 1 for the fastest right answer.",
+    "One tap only, so no changing your mind."
+   ],
+   "questions": [
+    {
+     "q": "How many players does a netball team have on court?",
+     "opts": [
+      "Seven",
+      "Five",
+      "Six",
+      "Nine"
+     ],
+     "fact": "Each one wears a bib with their position on it."
+    },
+    {
+     "q": "How long is an Olympic swimming pool?",
+     "opts": [
+      "50 metres",
+      "25 metres",
+      "75 metres",
+      "100 metres"
+     ],
+     "fact": "It takes 30 lengths to swim the longest pool race."
+    },
+    {
+     "q": "In which sport can you score a turkey?",
+     "opts": [
+      "Ten-pin bowling",
+      "Darts",
+      "Golf",
+      "Snooker"
+     ],
+     "fact": "It's three strikes in a row."
+    }
+   ]
+  },
+  {
+   "type": "tf",
+   "title": "Higher or Lower?",
+   "kicker": "Sample questions",
+   "time": 20,
+   "labels": [
+    "Higher",
+    "Lower"
+   ],
+   "how": [
+    "You get a number. Is the real one higher or lower?",
+    "1 point if you get it, plus 1 for the fastest right answer.",
+    "One tap only, so no changing your mind."
+   ],
+   "questions": [
+    {
+     "q": "How many bones an adult has. Higher or lower than 150?",
+     "a": true,
+     "fact": "It's 206. Babies have more."
+    },
+    {
+     "q": "The height of Mount Everest in metres. Higher or lower than 9,000?",
+     "a": false,
+     "fact": "It's 8,849 metres."
+    },
+    {
+     "q": "How many minutes there are in a day. Higher or lower than 1,000?",
+     "a": true,
+     "fact": "There are 1,440."
+    }
+   ]
+  },
+  {
+   "type": "emoji",
+   "title": "Who Am I?",
+   "kicker": "Sample questions",
+   "time": 40,
+   "how": [
+    "Three clues, one famous name.",
+    "Type who it is. Small spelling mistakes are fine, and a surname will do.",
+    "1 point if you get it, plus 1 for the fastest."
+   ],
+   "questions": [
+    {
+     "q": "I work one night a year. I wear red. I come down the chimney.",
+     "a": "Father Christmas",
+     "alias": [
+      "santa",
+      "santa claus",
+      "st nick",
+      "saint nicholas"
+     ],
+     "fact": "Santa counts too."
+    },
+    {
+     "q": "I live on Baker Street. I play the violin. My best friend is a doctor.",
+     "a": "Sherlock Holmes",
+     "alias": [
+      "sherlock",
+      "holmes"
+     ],
+     "fact": "His friend is Dr Watson."
+    },
+    {
+     "q": "I was born in Stratford-upon-Avon. I wrote plays. One of them is about two teenagers in love in Verona.",
+     "a": "William Shakespeare",
+     "alias": [
+      "shakespeare"
+     ],
+     "fact": "That one is Romeo and Juliet."
+    }
+   ]
+  },
+  {
+   "type": "tf",
+   "title": "True or Tinsel?",
+   "kicker": "The last round",
+   "time": 20,
+   "how": [
+    "Is it true, or did we make it up?",
+    "True means it's real. Tinsel means it's nonsense.",
+    "1 point if you get it, plus 1 for the fastest right answer."
+   ],
+   "questions": [
+    {
+     "q": "Wombats do poos shaped like cubes.",
+     "a": true,
+     "fact": "They're the only animal known to do it. The corners stop them rolling away."
+    },
+    {
+     "q": "Keeping a goldfish in a round bowl is against the law in every country in Europe.",
+     "a": false,
+     "fact": "Made up. The city of Rome did ban round bowls in 2005, though."
+    },
+    {
+     "q": "Scotland's national animal is the unicorn.",
+     "a": true,
+     "fact": "It has been on the royal coat of arms for hundreds of years."
+    }
+   ]
+  }
+ ],
+ "jokes": [
+  [
+   "What did the bald man say when he got a comb for Christmas?",
+   "I'll never part with it."
+  ],
+  [
+   "Why was the turkey in the pop group?",
+   "It had the drumsticks."
+  ],
+  [
+   "What do you call a blind reindeer?",
+   "No idea."
+  ],
+  [
+   "Why don't mince pies ever get lonely?",
+   "They come in packs of six."
+  ],
+  [
+   "Why did the scarecrow win an award?",
+   "He was outstanding in his field."
+  ],
+  [
+   "What do snowmen eat for breakfast?",
+   "Snowflakes."
+  ],
+  [
+   "What do you call an elf who sings?",
+   "A wrapper."
+  ],
+  [
+   "What's orange and sounds like a parrot?",
+   "A carrot."
+  ]
+ ]
+}

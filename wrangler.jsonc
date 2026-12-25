@@ -1,0 +1,15 @@
+// Put it online: npm run golive    Update it: npm run deploy    Try it on this Mac: npm run dev:cloud
+{
+  "name": "big-family-quiz-2026",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/tv", "/play", "/home", "/test"] },
+  "alias": { "quiz-questions": "./questions.json" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "ratelimits": [{ "name": "NEW_ROOMS", "namespace_id": "202612", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}
