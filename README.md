@@ -4,26 +4,50 @@ A Christmas quiz about 2026 that everyone plays on their own phone. 8 rounds and
 
 **Spoiler warning:** `questions.json` and `question-sources.md` have all the answers in them. If you're playing too, don't open them.
 
-## Play it
+## Set it up
 
-There are two ways. Online is best: it works on any phone, anywhere.
+There are two ways to run it. The quiz is the same either way.
 
-### Online
+| | On your laptop | Online |
+|---|---|---|
+| **Best for** | Everyone in the same house | People joining from anywhere |
+| **Account needed** | None | A hosting account (I used Cloudflare, which is free) |
+| **While you play** | The laptop stays open | Nothing needs to stay on |
 
-You need [Node](https://nodejs.org) (version 22 or newer) and your own free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
+### First, for both
 
-1. On this page, press **Code**, then **Download ZIP**, and unzip it.
-2. Open Terminal, type `cd ` (with a space after it), drag the unzipped folder in and press Return.
-3. Run `npm run golive`. It opens your browser so you can log in to Cloudflare. If it asks you to pick a workers.dev name, choose anything.
-4. It shows your quiz link, ending in `workers.dev`, and your host passcode.
+1. Install [Node](https://nodejs.org) (version 22 or newer). Download the installer and click through it.
+2. On this page, press the green **Code** button, then **Download ZIP**, and unzip it.
+3. Open Terminal (on a Mac, press Cmd and Space, type "Terminal" and press Return).
+4. Type `cd ` with a space after it, drag the unzipped folder into the window and press Return.
 
-Use your own Cloudflare account, not a shared work one. Two people putting it on the same account would overwrite each other. If you have to share an account, change `"name"` in `wrangler.jsonc` first.
+### Option 1: on your laptop
+
+1. In Terminal, run `node server.js`.
+2. It shows a link for everyone's phones, a host link and a link for the big screen. Your host passcode is in `host-passcode.txt`, in the same folder.
+3. Everyone's phone needs to be on the same Wi-Fi as the laptop. Keep the laptop open and Terminal running while you play.
+
+If phones can't open the link, check they're on the same Wi-Fi (not a guest network), and press Allow if the laptop asks about incoming connections.
+
+Don't share this version over the internet with a tool like ngrok. The quiz treats anyone who comes in that way as the host, so they could all control the game. Use option 2 instead.
+
+### Option 2: put it online
+
+I used [Cloudflare](https://dash.cloudflare.com/sign-up), so it's set up for that and it's the only one I've tested. Make your own free account first, then:
+
+1. In Terminal, run `npm run golive`.
+2. It opens your browser so you can log in to Cloudflare. If it asks to install something, or to pick a workers.dev name, say yes and choose any name.
+3. It shows your quiz link, ending in `workers.dev`, and your host passcode.
+
+It runs on your own account, with your own link. Don't use a shared work account: two people putting it on the same one would overwrite each other. If you have to share, change `"name"` in `wrangler.jsonc` first.
 
 To take it down afterwards, run `npm run takedown`.
 
-### On your laptop, with everyone on the same Wi-Fi
+You can use another host if you prefer, but you'd need to adapt it. `server.js` is the plain Node version to start from.
 
-You need [Node](https://nodejs.org). Download and unzip as above, then in Terminal run `node server.js` from the folder. It shows the link for everyone's phones. On a Mac you can also double-click `Start quiz.command`; if the Mac blocks it, use `node server.js`. Keep the laptop open while you play.
+### Stuck?
+
+Open the folder in Claude Code and paste this: "Read the README and help me set up this quiz, one step at a time. Don't tell me any questions or answers, because I'm playing too."
 
 ## On the day
 
