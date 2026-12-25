@@ -1,7 +1,7 @@
 // The phone. Nobody needs to see another screen: the question, the answer and the scores are all here.
 chain($("#chain"));
 const app=$("#app"),top_=$("#top"),bar=$("#remote"),sheet=$("#sheet");
-const TOKEN="quizToken"+ROOM;let hosting=false,leaving=false;
+const TOKEN="quizToken"+ROOM,HOSTPASS="quizPass"+ROOM;let hosting=false,leaving=false;
 let token=localStorage[TOKEN]||"",S=null,key="",feed=null,revealTimer=null,shown="",draft={at:"",v:""},qr=null;
 
 // ---- photos: cropped square and shrunk on the phone, so only a small copy is ever sent
@@ -27,18 +27,19 @@ const touch=matchMedia("(pointer:coarse)").matches;
 // ---- getting in: Start, then your name, then the waiting room
 function blank(){key="join";S=null;top_.hidden=bar.hidden=true;if(sheet.open)sheet.close();document.body.classList.remove("lost","has-remote");document.body.dataset.phase="join";}
 function startScreen(msg){
-  blank();app.innerHTML=`<section class="join"><div class="trio">${mascot(1)}${mascot(0)}${mascot(2)}</div><h1>The Big Family Quiz of 2026</h1><p>Everyone plays on their own phone.</p><p class="err" role="alert">${esc(msg||"")}</p><button type="button" class="go" id="start">Start</button><a class="link" href="${HOST}">Host login</a></section>`;
+  blank();app.innerHTML=`<section class="join"><div class="trio">${mascot(1)}${mascot(0)}${mascot(2)}</div><h1>The Big Family Quiz of 2026</h1><p>Everyone plays on their own phone.</p><p class="err" role="alert">${esc(msg||"")}</p><button type="button" class="go" id="start">Start</button><a class="link" href="${HOST}">Host login</a>${!ROOM&&location.protocol==="https:"?`<a class="link" href="/new">Host your own game</a>`:""}</section>`;
   $("#start").onclick=()=>{Sound.wake();joinScreen();};
 }
 // The host logs in with the passcode, then plays along on this phone or shows the big screen here
 async function hostScreen(){
-  blank();app.innerHTML="";if(localStorage[HOSTKEY]){const r=await post(BASE+"/api/login",{key:localStorage[HOSTKEY]});if(r.key)return hostReady();delete localStorage[HOSTKEY];}
-  app.innerHTML=`<form class="join"><h1>Host login</h1><label for="pass">Passcode</label><input id="pass" inputmode="numeric" maxlength="20" autocomplete="off" enterkeyhint="go">${ROOM?`<p class="hint">In the test quiz it's 1234.</p>`:""}<p class="err" role="alert"></p><button class="go">Log in</button><a class="link" href="${HOME}">I'm just playing</a></form>`;
-  $("form").onsubmit=async e=>{e.preventDefault();const b=$(".go");b.disabled=true;const r=await post(BASE+"/api/login",{pass:$("#pass").value});b.disabled=false;if(r.error){$(".err").textContent=r.error;return;}localStorage[HOSTKEY]=r.key;hostReady();};
+  blank();app.innerHTML="";let hint="";if(localStorage[HOSTKEY]||ROOM){const r=await post(BASE+"/api/login",{key:localStorage[HOSTKEY]||""});if(r.key)return hostReady(r);delete localStorage[HOSTKEY];if(/ended/.test(r.error||""))return startScreen(r.error);hint=r.hint||"";}
+  app.innerHTML=`<form class="join"><h1>Host login</h1><label for="pass">Passcode</label><input id="pass" inputmode="numeric" maxlength="20" autocomplete="off" enterkeyhint="go">${hint?`<p class="hint">${esc(hint)}</p>`:""}<p class="err" role="alert"></p><button class="go">Log in</button><a class="link" href="${HOME}">I'm just playing</a></form>`;
+  $("form").onsubmit=async e=>{e.preventDefault();const b=$(".go");b.disabled=true;const r=await post(BASE+"/api/login",{pass:$("#pass").value});b.disabled=false;if(r.error){$(".err").textContent=r.error;return;}localStorage[HOSTKEY]=r.key;hostReady(r);};
 }
-async function hostReady(){
+async function hostReady(r0){
+  const pass=r0.pass||"";if(pass)localStorage[HOSTPASS]=pass;
   if(token){const r=await post(BASE+"/api/remote",{token,key:localStorage[HOSTKEY]});if(!r.error){history.replaceState(null,"",HOME);return connect();}token="";delete localStorage[TOKEN];}
-  app.innerHTML=`<section class="join"><h1>You're the host</h1><p>Nothing starts until you say so.</p><p class="err" role="alert"></p><button type="button" class="go" id="play">Play and host on this phone</button><button type="button" class="quiet" id="big">Use this as the big screen</button></section>`;
+  app.innerHTML=`<section class="join"><h1>You're the host</h1><p>Nothing starts until you say so.${pass?` Next, you'll get a link and a QR code to share.`:""}</p><p class="err" role="alert"></p><button type="button" class="go" id="play">Play and host on this phone</button><button type="button" class="quiet" id="big">Use this as the big screen</button></section>`;
   $("#play").onclick=()=>{hosting=true;joinScreen();};$("#big").onclick=()=>location.href=(ROOM?"/"+ROOM:"")+"/tv";
 }
 function joinScreen(msg){
@@ -175,7 +176,7 @@ function drawSheet(force){
   sheet.innerHTML=`<div class="sheethead"><h2>${host?"You're the host":"Players"}</h2><button type="button" class="quiet" data-do="close">Close</button></div><p class="err" role="alert"></p>
   <ol class="table">${(hide?[]:S.players).map(x=>row(x,(x.id===S.remote?`<em class="tag">Host</em>`:"")+(x.online?"":`<em class="tag">Away</em>`)+(host&&x.id!==me.id?`<button type="button" class="dots" data-do="pick:${x.id}" aria-expanded="${picked===x.id}" aria-label="Options for ${esc(x.name)}">•••</button>`:""))+(host&&picked===x.id?`<li class="jobs">${btn("give:"+x.id,"Make host","Tap again to make them host")}${btn("kick:"+x.id,"Remove","Tap again to remove")}</li>`:"")).join("")}</ol>
   ${invite(false)}<div class="stack">${host&&["intro","question","reveal"].includes(p)?btn("skip","Skip the rest of this round","Tap again to skip the round"):""}${host&&p!=="lobby"?btn("reset","Back to the waiting room","Tap again: all scores go back to zero"):""}${host&&S.players.length>1?btn("clear","Remove everyone else","Tap again to empty the waiting room"):""}${btn("photo",me.pic?"Change my photo":"Add my photo")}${btn("sound",Sound.on?"Turn sound off":"Turn sound on")}</div>
-  <p class="hint">${host?`Want it on a laptop too? Log in at ${esc(link())}/host there.`:`<a class="link" href="${HOST}">Host login</a>`}</p>`;
+  <p class="hint">${host?`Want it on a laptop too? Log in at ${esc(link())}/host there.${ROOM&&localStorage[HOSTPASS]?` Your passcode is ${esc(localStorage[HOSTPASS])}. You can use it on another phone too, if yours dies.`:""}`:`<a class="link" href="${HOST}">Host login</a>`}</p>`;
   sheet.scrollTop=y;wireShare(sheet);
   $$("[data-do]",sheet).forEach(b=>b.onclick=async()=>{const[id,pid]=b.dataset.do.split(":");
     if(id==="close")return sheet.close();

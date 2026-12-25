@@ -1,6 +1,7 @@
-// Runs the quiz on Cloudflare. The real quiz is one room at the main address: everyone waits there until the host starts it.
-// In the test quiz (TEST) everyone gets their own room, with a 5-letter code in the address.
-// The host logs in at /host with the passcode (a secret, HOST_PASSCODE) and gets the room's key, which runs the quiz.
+// Runs the quiz on Cloudflare. The main address is one room: everyone waits there until the host starts it. The host logs in
+// at /host with the passcode (a secret, HOST_PASSCODE) and gets the room's key, which runs the quiz.
+// At /new anyone can start their own game: a separate room with a 5-letter code in the address, and its own passcode.
+// The test quiz (TEST) only has rooms like that.
 import {DurableObject} from "cloudflare:workers";
 import {createGame,id} from "./game.js";
 // The real quiz gets questions.json and the test one gets questions.sample.json (see "alias" in the two wrangler files)
@@ -17,13 +18,14 @@ export class Room extends DurableObject{
   // Rooms, and the names and photos in them, are deleted a day after they were last used.
   keep(){const at=Date.now()+DAY;if(at-this.alarmAt>3600e3){this.alarmAt=at;this.ctx.storage.setAlarm(at);}}
   async alarm(){if(this.game&&this.game.streams.size){this.alarmAt=0;this.keep();return;}this.game=null;await this.ctx.storage.deleteAll();}
-  async create(code,origin){if(this.game)return null;const room={code,origin,key:id(16)};this.start(room);await this.ctx.storage.put("room",room);this.keep();return room.key;}
+  async create(code,origin){if(this.game)return null;const room={code,origin,key:id(16),pass:code&&!this.env.TEST?String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000):""};this.start(room);await this.ctx.storage.put("room",room);this.keep();return room.key;}
   // The main room is always there: it opens itself when someone turns up
   async open(origin){if(!this.game)await this.create("",origin);}
   async login(b,ip){
-    if(b.key&&b.key===this.room.key)return json({key:b.key});if(!b.pass)return json({error:"Type the passcode."},400);
+    const ok=()=>json({key:this.room.key,pass:this.room.pass||""}),own=!!this.room.code&&!this.env.TEST;
+    if(b.key&&b.key===this.room.key)return ok();if(!b.pass)return json({error:"Type the passcode.",hint:own?"It's in the menu on the host's phone.":this.env.TEST?"In the test quiz it's 1234.":""},400);
     const{success}=await this.env.NEW_ROOMS.limit({key:"login "+ip});if(!success)return json({error:"Too many tries. Wait a minute."},429);
-    const want=this.env.TEST?"1234":this.env.HOST_PASSCODE;return want&&String(b.pass).replace(/\s/g,"")===want.trim()?json({key:this.room.key}):json({error:"That's not the passcode."},403);
+    const want=this.env.TEST?"1234":own?this.room.pass:this.env.HOST_PASSCODE;return want&&String(b.pass).replace(/\s/g,"")===want.trim()?ok():json({error:"That's not the passcode."},403);
   }
   exists(){return!!this.game;}
   async fetch(req){
@@ -52,17 +54,17 @@ export class Room extends DurableObject{
 export default{
   async fetch(req,env){
     const u=new URL(req.url),p=u.pathname,page=f=>env.ASSETS.fetch(new Request(new URL(f,u.origin)));let m;
-    if(p==="/api/new"&&env.TEST){
+    if(p==="/api/new"){
       if(req.method!=="POST"||!/^application\/json/.test(req.headers.get("content-type")||""))return json({error:"Not found"},404);
       const{success}=await env.NEW_ROOMS.limit({key:req.headers.get("cf-connecting-ip")||"local"});if(!success)return json({error:"Too many quizzes at once. Wait a minute and try again."},429);
       for(let i=0;i<5;i++){const code=[...crypto.getRandomValues(new Uint32Array(5))].map(n=>LETTERS[n%LETTERS.length]).join("");const key=await env.ROOMS.getByName(code).create(code,u.origin);if(key)return json({code,key});}
       return json({error:"Couldn't open a quiz. Try again."},503);
     }
     if(!env.TEST&&(p==="/events"||p.startsWith("/api/")||p.startsWith("/photo/"))){const room=env.ROOMS.getByName("main");await room.open(u.origin);return room.fetch(new Request(u.origin+"/r/main"+p+u.search,req));}
-    if(env.TEST&&(m=p.match(/^\/r\/([A-Z]{5})\/(.+)$/))){const room=env.ROOMS.getByName(m[1]);if(m[2]==="exists")return json({ok:await room.exists()});return room.fetch(req);}
+    if((m=p.match(/^\/r\/([A-Z]{5})\/(.+)$/))){const room=env.ROOMS.getByName(m[1]);if(m[2]==="exists")return json({ok:await room.exists()});return room.fetch(req);}
     if(req.method!=="GET"&&req.method!=="HEAD")return json({error:"Not found"},404);
-    if(env.TEST&&(m=p.match(/^\/([a-z]{5})(\/tv|\/host)?\/?$/i))){const want="/"+m[1].toUpperCase()+(m[2]||"").toLowerCase();return p===want?page(m[2]==="/tv"?"/tv":"/play"):Response.redirect(u.origin+want,302);}
-    if(p==="/")return page(env.TEST?"/test":"/play");if(!env.TEST&&(p==="/host"||p==="/tv"))return page(p==="/tv"?"/tv":"/play");
+    if((m=p.match(/^\/([a-z]{5})(\/tv|\/host)?\/?$/i))){const want="/"+m[1].toUpperCase()+(m[2]||"").toLowerCase();return p===want?page(m[2]==="/tv"?"/tv":"/play"):Response.redirect(u.origin+want,302);}
+    if(p==="/")return page(env.TEST?"/test":"/play");if(!env.TEST&&p==="/new")return page("/new");if(!env.TEST&&(p==="/host"||p==="/tv"))return page(p==="/tv"?"/tv":"/play");
     return Response.redirect(u.origin+"/",302);
   }
 };

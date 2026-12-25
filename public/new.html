@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d3b2c"><title>Host your own · The Big Family Quiz of 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23ffd23f' d='M3 41V17l7 9 7-17 7 17 7-17 7 17 7-9v24z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap"><link rel="stylesheet" href="/style.css"></head>
+<body class="phone"><div id="chain" class="chain"></div><main><section class="join"><h1>Host your own game</h1>
+<p>You'll get your own private link and QR code to share. Everyone plays on their own phone, and your names and photos are deleted a day later.</p><p class="err" role="alert"></p>
+<button type="button" class="go" id="new">Start a new game</button><a class="link" href="/" id="back" hidden>Back to your last game</a></section></main>
+<script src="/shared.js"></script><script src="/fun.js"></script><script>
+chain($("#chain"));
+// The key makes this phone the host, so there's no passcode to type here
+$("#new").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const r=await post("/api/new",{});b.disabled=false;if(!r.code){$(".err").textContent=r.error||"That didn't work. Try again.";return;}
+  try{localStorage["quizTv"+r.code]=r.key;localStorage.quizMine=r.code;}catch(e){}location.href="/"+r.code+"/host";};
+const last=localStorage.quizMine;if(/^[A-Z]{5}$/.test(last||""))fetch("/r/"+last+"/exists").then(r=>r.json()).then(r=>{const a=$("#back");if(r.ok){a.href="/"+last;a.hidden=false;}}).catch(()=>{});
+</script></body></html>

@@ -83,7 +83,7 @@ function next(){
   else if(S.phase==="intro"){S.qi=0;ask();}
   else if(S.phase==="question")finish();
   else if(S.phase==="reveal"){if(S.qi<round().questions.length-1){S.qi++;ask();}else scores();}
-  else if(S.phase==="scores"){const n=nextRound();if(n<0)S.phase="final";else{S.ri=n;S.qi=0;S.phase="intro";}S.players.forEach(p=>p.gain=0);}
+  else if(S.phase==="scores"){const n=nextRound();if(n<0){S.phase="final";S.doneAt=Date.now();}else{S.ri=n;S.qi=0;S.phase="intro";}S.players.forEach(p=>p.gain=0);}
   else if(S.phase==="final"){const r=S.remote;S=fresh(S.players);S.remote=r;}
 }
 function scores(){S.phase="scores";S.joker=null;S.players.forEach(p=>{p.prev=p.shown;p.shown=p.score;});const l=S.players.filter(online);if(l.length)S.joker=l[crypto.randomInt(l.length)].id;}
@@ -130,7 +130,13 @@ function view(pid,withQr){
 }
 const send=(s,o)=>s.write("data: "+JSON.stringify(o)+"\n\n");
 function push(){save({...S,remain:left(),endsAt});for(const s of [...streams]){send(s,view(s.pid,!!s.pid&&!s.hasQr));s.hasQr=true;}}
-const ping=()=>{for(const s of [...streams])s.write(": hi\n\n");};
+// A finished quiz clears itself, names and photos included, so the next people start fresh: 15 minutes after the winner
+// is crowned, or once everyone has gone and a minute has passed.
+function tidy(){
+  if(S.phase!=="final"||test)return;const t=Date.now()-(S.doneAt||0);
+  if(t>15*60e3||t>60e3&&!streams.size){S.remote=null;act({type:"clear"});push();}
+}
+const ping=()=>{tidy();for(const s of [...streams])s.write(": hi\n\n");};
 
 // A photo arrives as a small square JPEG, already shrunk by the phone.
 function readPhoto(d){const m=/^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(typeof d==="string"?d:""),b=m&&Buffer.from(m[1],"base64");return b&&b.length>100&&b[0]===255&&b[1]===216&&b[2]===255?b:null;}
@@ -157,6 +163,7 @@ function answer(p,b){
 }
 // A screen starts listening. It's told everything from then on, until close(s).
 function open(s,token,boss){
+  tidy();
   const me=byToken(token);s.pid=me?me.id:null;s.boss=!me&&!!boss;if(me)away.delete(me.id);s.write("retry: 1000\n\n");
   if(token!==null&&!me){send(s,{out:true});s.end();return;}
   streams.add(s);if(s.pid||s.boss)push();else send(s,view(null));
@@ -164,6 +171,7 @@ function open(s,token,boss){
 function close(s){if(!streams.delete(s))return;checkAllIn();if(s.pid||s.boss)push();}
 // Everything a screen can ask for. boss: it has the host's key. Returns [status, reply].
 function handle(what,b,boss){
+  tidy();
   const me=byToken(b.token);
   if(what==="join"){const r=join(b,boss);if(!r.error){const p=byToken(r.token);if(boss&&b.host)S.remote=p.id;push();}return[r.error?400:200,r];}
   if(what==="act"){if(!(me&&S.remote===me.id)&&!(!b.token&&boss))return[403,{error:"Only the host can do that."}];

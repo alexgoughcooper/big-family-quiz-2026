@@ -6,7 +6,7 @@ A Christmas quiz about 2026 that everyone plays on their own phone. 8 rounds and
 
 ## Set it up
 
-There are two ways to run it. The quiz is the same either way.
+There are two ways to run it. The quiz is the same either way. If you get stuck or don't want to set anything up, you can [use my link](#stuck-use-my-link) instead.
 
 | | On your laptop | Online |
 |---|---|---|
@@ -45,9 +45,17 @@ To take it down afterwards, run `npm run takedown`.
 
 You can use another host if you prefer, but you'd need to adapt it. `server.js` is the plain Node version to start from.
 
-### Stuck?
+### Stuck? Use my link
 
-Open the folder in Claude Code and paste this: "Read the README and help me set up this quiz, one step at a time. Don't tell me any questions or answers, because I'm playing too."
+You can play on mine, with nothing to install:
+
+1. On your phone, open https://family-quiz.realsimplelabs.workers.dev/new and press **Start a new game**.
+2. Press **Play and host on this phone**, then add your name and photo.
+3. Send everyone your link, or show them the QR code.
+
+You get your own private game, so it doesn't matter if another family is playing at the same time. You don't need a passcode to start. It runs on my Cloudflare account, and your names and photos are deleted a day after you last use it.
+
+Want to set up your own but need a hand? Open the folder in Claude Code and paste this: "Read the README and help me set up this quiz, one step at a time. Don't tell me any questions or answers, because I'm playing too."
 
 ## On the day
 
@@ -63,6 +71,8 @@ Open the folder in Claude Code and paste this: "Read the README and help me set 
 - **Scoring:** 1 point for a right answer, plus 1 for the fastest. The last two questions of each round are worth double (2 points, plus the same 1 for the fastest). In the guessing round the closest gets 2 and the second closest 1, plus 1 for getting it exactly right.
 - **Typed answers:** small spelling mistakes count. The host can tap an answer to change how it was marked.
 - **If the host's phone dies:** log in at `/host` on another one.
+- **After the game:** it clears itself 15 minutes after the winner is crowned, or a minute after everyone has left, so take a screenshot of the scores.
+- **More than one family?** If you put it online, anyone can start a separate game on your link by adding `/new` to the end.
 - **Testing first?** The host's menu has "Remove everyone else", to clear out the practice players.
 - **Photos:** optional. Online, names and photos are deleted a day after the quiz was last used. On a laptop they stay in a hidden folder until the next quiz.
 
