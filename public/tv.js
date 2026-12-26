@@ -40,7 +40,7 @@ function reveal(still){
 }
 function board(still){
   const l=S.players,row=p=>`<li data-id="${p.id}"><span class="rank">${p.rank}</span>${face(p)}<b>${esc(p.name)}</b><em class="move">${p.rank<p.was?"▲ "+(p.was-p.rank):p.rank>p.was?"▼ "+(p.rank-p.was):""}</em><span class="pts">${still?p.score:p.from}</span></li>`;
-  app.innerHTML=`<section class="board"><h1>${l.length>1&&l[0].score>l[1].score?`Out in front: ${esc(l[0].name)}`:"It's neck and neck"}</h1><ol class="${l.length>6?"two":""}" style="--rows:${l.length>6?Math.ceil(l.length/2):l.length}">${l.map(row).join("")}</ol>${S.joker?`<p class="slip jk">There's a cracker joke on <b>${esc(S.joker)}</b>'s phone. Read it out!</p>`:""}</section>`;
+  app.innerHTML=`<section class="board"><h1>${l.length>1&&l[0].score>l[1].score?`Out in front: ${esc(l[0].name)}`:"It's neck and neck"}</h1><ol class="${l.length>6?"two":""}" style="--rows:${l.length>6?Math.ceil(l.length/2):l.length}">${l.map(row).join("")}</ol>${S.joker?`<p class="slip jk">There's a Christmas joke on <b>${esc(S.joker)}</b>'s phone. Read it out loud!</p>`:""}</section>`;
   if(!still)Sound.tune("deck",.3);
   if(still||calm){$$(".pts").forEach((e,i)=>e.textContent=l[i].score);return;}
   // Start in last round's order, count the points up, then slide everyone to their new place

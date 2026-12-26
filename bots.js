@@ -1,6 +1,6 @@
 // Made-up players for the practice quiz.
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const botNames=["Robin","Team Sprout","Priya","Big Dave","Auntie Jo","Max","Christopher J.","Mo","The Two Kates","Fern","Uncle Bash","Otis","Noor","Granny Smith","Kit","Team Gravy","Lola","Sir Loin","Wren","DJ Turkey","Bea","Hamish","Tinsel Tim","Yuki","Cousin Vin","Posy","Rafferty","Mince Spy","Zed"];
+const botNames=["Robin","Team Eggnog","Priya","Big Dave","Aunt Jo","Max","Christopher J.","Mo","The Two Kates","Fern","Uncle Bash","Otis","Noor","Granny Smith","Kit","Team Gravy","Lola","Sir Loin","Wren","DJ Turkey","Bea","Hamish","Tinsel Tim","Yuki","Cousin Vin","Posy","Rafferty","Jingle Bill","Zed"];
 function botAnswer(r,q,opts){
   const good=Math.random()<.6;
   if(r.type==="guess")return String(Math.max(1,Math.round(q.a*(.4+Math.random()*1.3))));

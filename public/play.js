@@ -138,7 +138,7 @@ function follow(at){const o=$(".live"),h=$("#lead");if(!o||!h||at!==shown||scrol
   const need=o.getBoundingClientRect().bottom+14-(bar.hidden?innerHeight:bar.getBoundingClientRect().top),most=h.getBoundingClientRect().top-10;if(need>0)scrollTo({top:Math.min(need,most),behavior:calm?"auto":"smooth"});}
 function board(still){
   const me=S.me,l=S.players,tie=l.length>1&&l[0].score===l[1].score;
-  app.innerHTML=`<section class="stand"><p class="kick">After round ${S.round.n} of ${S.round.of}</p><h1>${me.rank===1?(tie?"You're joint first!":"You're in the lead!"):`You're ${ordinal(me.rank)}`}</h1>${me.joke?`<section class="slip joke"><p class="kick">You got the cracker joke. Read it out!</p><p><b>${esc(me.joke[0])}</b></p><button class="quiet" id="punch">Show the punchline</button></section>`:S.joker?`<p class="slip jk"><b>${esc(S.joker)}</b> has a cracker joke to read out.</p>`:""}
+  app.innerHTML=`<section class="stand"><p class="kick">After round ${S.round.n} of ${S.round.of}</p><h1>${me.rank===1?(tie?"You're tied for first!":"You're in the lead!"):`You're ${ordinal(me.rank)}`}</h1>${me.joke?`<section class="slip joke"><p class="kick">You got the Christmas joke. Read it out loud!</p><p><b>${esc(me.joke[0])}</b></p><button class="quiet" id="punch">Show the punchline</button></section>`:S.joker?`<p class="slip jk"><b>${esc(S.joker)}</b> has a cracker joke to read out.</p>`:""}
   <div data-spot></div><ol class="table">${l.map(p=>row(p,`<em class="move">${p.rank<p.was?"▲ "+(p.was-p.rank):p.rank>p.was?"▼ "+(p.rank-p.was):""}</em>`)).join("")}</ol>${waiting()}</section>`;
   if(me.joke)$("#punch").onclick=e=>{const d=document.createElement("p");d.innerHTML=`<b class="punch">${esc(me.joke[1])}</b>`;e.target.replaceWith(d);};
   if(!still&&leads())Sound.tune("deck",.3);
@@ -148,9 +148,9 @@ function board(still){
 }
 function final(still){
   const me=S.me,l=S.players,win=l.filter(p=>p.rank===1),w=me.rank===1,top=l.slice(0,few()&&l.length===4?4:3),order=[1,0,2,3].filter(i=>top[i]);
-  app.innerHTML=`<section class="fin ${still?"still":""}"><p class="kick">The final scores</p><h1>${w?(win.length>1?"You're a joint winner!":"You won!"):`${esc(list(win.map(p=>p.name)))} ${win.length>1?"win":"wins"}!`}</h1>
+  app.innerHTML=`<section class="fin ${still?"still":""}"><p class="kick">The final scores</p><h1>${w?(win.length>1?"You tied for the win!":"You won!"):`${esc(list(win.map(p=>p.name)))} ${win.length>1?"win":"wins"}!`}</h1>
   <div class="podium">${order.map(i=>`<div class="step s${top[i].rank}" style="--d:${[2.2,1.2,.3,.1][i]}s">${few()?fig(top[i],top[i].rank===1?"win":"dance"):`${top[i].rank===1?crown(1):""}${face(top[i])}<b>${esc(top[i].name)}</b>`}<div><strong>${top[i].rank}</strong><span>${top[i].score}</span></div></div>`).join("")}</div>
-  <div class="later"><p class="own">${w?"The paper hat is yours to keep.":`You came ${ordinal(me.rank)} with ${points(me.score)}.`}</p>${S.awards.length?`<div class="awards">${S.awards.map(a=>`<p><span>${esc(a.t)}</span><b>${esc(a.who)}</b><em>${esc(a.s)}</em></p>`).join("")}</div>`:""}<ol class="table">${l.map(p=>row(p)).join("")}</ol></div></section>`;
+  <div class="later"><p class="own">${w?"The paper hat is yours to keep.":`You finished ${ordinal(me.rank)} with ${points(me.score)}.`}</p>${S.awards.length?`<div class="awards">${S.awards.map(a=>`<p><span>${esc(a.t)}</span><b>${esc(a.who)}</b><em>${esc(a.s)}</em></p>`).join("")}</div>`:""}<ol class="table">${l.map(p=>row(p)).join("")}</ol></div></section>`;
   if(!still)setTimeout(()=>{if(!S||S.phase!=="final")return;Sound.bang();confetti(w?160:80);if(leads())Sound.tune("wish",.5);else if(w)Sound.win();},calm?0:2800);
 }
 

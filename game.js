@@ -114,7 +114,7 @@ function view(pid,withQr){
   if(S.phase!=="lobby"&&S.phase!=="final"){const r=round(),order=R.map((_,i)=>i).filter(playable);
     o.round={n:order.indexOf(S.ri)+1,of:order.length,type:r.type,title:r.title,kicker:r.kicker,how:[...r.how,doubles(r)>1?"The last two questions are worth double.":"The last question is worth double."],count:r.questions.length};}
   if(S.phase==="question"||S.phase==="reveal"){const q=quest();
-    o.q={n:S.qi+1,mult:worth(round(),S.qi),of:round().questions.length,text:q.q||"",emoji:q.emoji||"",hint:q.hint||"Name the film",note:q.note||"",unit:q.unit||"",opts:S.opts&&S.opts.map(x=>({t:x.t,crown:x.crown,pic:x.pid&&(S.players.find(p=>p.id===x.pid)||{}).pic}))};
+    o.q={n:S.qi+1,mult:worth(round(),S.qi),of:round().questions.length,text:q.q||"",emoji:q.emoji||"",hint:q.hint||"Name the movie",note:q.note||"",unit:q.unit||"",opts:S.opts&&S.opts.map(x=>({t:x.t,crown:x.crown,pic:x.pid&&(S.players.find(p=>p.id===x.pid)||{}).pic}))};
     o.clock={total:round().time*1000,left:left(),running:!!timer};}
   if(S.phase==="reveal")o.result=S.result;
   if(S.phase==="scores"&&S.joker){const j=S.players.find(p=>p.id===S.joker);if(j)o.joker=j.name;}

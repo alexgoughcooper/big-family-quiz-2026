@@ -2,6 +2,8 @@
 
 A Christmas quiz about 2026 that everyone plays on their own phone. 8 rounds and 60 questions, about 40 minutes, plus snowball fights.
 
+The questions are written for Americans.
+
 **Spoiler warning:** `questions.json` and `question-sources.md` have all the answers in them. If you're playing too, don't open them.
 
 ## Set it up

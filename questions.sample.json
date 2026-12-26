@@ -40,17 +40,17 @@
       "40",
       "48"
      ],
-     "fact": "Opposite sides of a dice always add up to seven."
+     "fact": "Opposite sides of a die always add up to seven."
     }
    ]
   },
   {
    "type": "emoji",
    "title": "Emoji Pictures",
-   "kicker": "Name the film",
+   "kicker": "Name the movie",
    "time": 35,
    "how": [
-    "Each set of emojis is a film.",
+    "Each set of emojis is a movie.",
     "Type its name on your phone. Small spelling mistakes are fine.",
     "1 point if you get it, plus 1 for the fastest."
    ],
@@ -81,7 +81,7 @@
   },
   {
    "type": "choice",
-   "title": "Music and Telly",
+   "title": "Music and TV",
    "kicker": "Sample questions",
    "time": 25,
    "how": [
@@ -104,9 +104,9 @@
      "q": "Which street do Big Bird and Elmo live on?",
      "opts": [
       "Sesame Street",
-      "Coronation Street",
+      "Elm Street",
       "Baker Street",
-      "Ramsay Street"
+      "Wisteria Lane"
      ],
      "fact": "It first aired in 1969."
     },
@@ -128,24 +128,24 @@
    "kicker": "Nobody will know these",
    "time": 40,
    "how": [
-    "Every answer is a number. Nobody will know it, so have a guess.",
+    "Every answer is a number. Nobody will know it, so take a guess.",
     "The closest guess gets 2 points and the second closest gets 1.",
     "Get it exactly right for 1 more."
    ],
    "questions": [
     {
-     "q": "If you walked every branch of the Great Wall of China ever built, by every dynasty, how many kilometres would you walk?",
-     "note": "In kilometres, please",
-     "a": 21196,
-     "unit": "kilometres",
-     "fact": "That's about halfway round the world."
+     "q": "If you walked every branch of the Great Wall of China ever built, by every dynasty, how many miles would you walk?",
+     "note": "In miles, please",
+     "a": 13171,
+     "unit": "miles",
+     "fact": "That's about halfway around the world."
     },
     {
      "q": "How many steps are there from the bottom of the Eiffel Tower to the very top?",
      "note": "",
      "a": 1665,
      "unit": "steps",
-     "fact": "Visitors can only climb the first 674. The lift does the rest."
+     "fact": "Visitors can only climb the first 674. The elevator does the rest."
     },
     {
      "q": "How many islands does Sweden have?",
@@ -158,7 +158,7 @@
   },
   {
    "type": "choice",
-   "title": "Sport and Headlines",
+   "title": "Sports and Headlines",
    "kicker": "Sample questions",
    "time": 25,
    "how": [
@@ -168,32 +168,32 @@
    ],
    "questions": [
     {
-     "q": "How many players does a netball team have on court?",
+     "q": "How many players does a basketball team have on the court?",
      "opts": [
-      "Seven",
       "Five",
       "Six",
+      "Seven",
       "Nine"
      ],
-     "fact": "Each one wears a bib with their position on it."
+     "fact": "The first games, in 1891, had nine a side."
     },
     {
      "q": "How long is an Olympic swimming pool?",
      "opts": [
-      "50 metres",
-      "25 metres",
-      "75 metres",
-      "100 metres"
+      "50 meters",
+      "25 meters",
+      "75 meters",
+      "100 meters"
      ],
      "fact": "It takes 30 lengths to swim the longest pool race."
     },
     {
      "q": "In which sport can you score a turkey?",
      "opts": [
-      "Ten-pin bowling",
+      "Bowling",
       "Darts",
       "Golf",
-      "Snooker"
+      "Pool"
      ],
      "fact": "It's three strikes in a row."
     }
@@ -220,9 +220,9 @@
      "fact": "It's 206. Babies have more."
     },
     {
-     "q": "The height of Mount Everest in metres. Higher or lower than 9,000?",
+     "q": "The height of Mount Everest in feet. Higher or lower than 30,000?",
      "a": false,
-     "fact": "It's 8,849 metres."
+     "fact": "It's 29,032 feet."
     },
     {
      "q": "How many minutes there are in a day. Higher or lower than 1,000?",
@@ -238,20 +238,20 @@
    "time": 40,
    "how": [
     "Three clues, one famous name.",
-    "Type who it is. Small spelling mistakes are fine, and a surname will do.",
+    "Type who it is. Small spelling mistakes are fine, and a last name is enough.",
     "1 point if you get it, plus 1 for the fastest."
    ],
    "questions": [
     {
      "q": "I work one night a year. I wear red. I come down the chimney.",
-     "a": "Father Christmas",
+     "a": "Santa Claus",
      "alias": [
       "santa",
-      "santa claus",
+      "father christmas",
       "st nick",
       "saint nicholas"
      ],
-     "fact": "Santa counts too."
+     "fact": "Just Santa counts too."
     },
     {
      "q": "I live on Baker Street. I play the violin. My best friend is a doctor.",
@@ -260,7 +260,7 @@
       "sherlock",
       "holmes"
      ],
-     "fact": "His friend is Dr Watson."
+     "fact": "His friend is Dr. Watson."
     },
     {
      "q": "I was born in Stratford-upon-Avon. I wrote plays. One of them is about two teenagers in love in Verona.",
@@ -284,7 +284,7 @@
    ],
    "questions": [
     {
-     "q": "Wombats do poos shaped like cubes.",
+     "q": "Wombats have cube-shaped poop.",
      "a": true,
      "fact": "They're the only animal known to do it. The corners stop them rolling away."
     },
@@ -307,7 +307,7 @@
    "I'll never part with it."
   ],
   [
-   "Why was the turkey in the pop group?",
+   "Why was the turkey in the band?",
    "It had the drumsticks."
   ],
   [
@@ -315,8 +315,8 @@
    "No idea."
   ],
   [
-   "Why don't mince pies ever get lonely?",
-   "They come in packs of six."
+   "Why did the gingerbread man go to the doctor?",
+   "He was feeling crummy."
   ],
   [
    "Why did the scarecrow win an award?",
